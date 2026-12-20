@@ -96,7 +96,13 @@ jobs:
             unzip Skia-Linux-Release-x64.zip -d skia
           fi
 
-      - uses: aseprite/get-ninja@main
+      - name: Install Ninja
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install ninja -y --no-progress
+          ninja --version
+      
       - uses: ilammy/msvc-dev-cmd@v1.13.0
         if: runner.os == 'Windows'
       - name: Generating Makefiles
